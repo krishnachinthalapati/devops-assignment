@@ -71,7 +71,7 @@ gcloud services enable compute.googleapis.com
 ### 1. Clone and configure
 
 ```bash
-git clone <your-repo-url> && cd devops-assignment
+git clone https://github.com/krishnachinthalapati/devops-assignment && cd devops-assignment
 
 cp infra/terraform.tfvars.example infra/terraform.tfvars
 # Edit infra/terraform.tfvars — set your project_id
