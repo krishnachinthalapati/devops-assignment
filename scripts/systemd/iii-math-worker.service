@@ -1,0 +1,24 @@
+[Unit]
+Description=iii Math Worker (Python SLM)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/quickstart/workers/math-worker
+ExecStart=/usr/bin/python3 math_worker.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=iii-math-worker
+Environment=III_ENGINE_URL=ws://ENGINE_PRIVATE_IP:49134
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/quickstart
+
+[Install]
+WantedBy=multi-user.target

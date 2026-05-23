@@ -1,0 +1,25 @@
+[Unit]
+Description=iii Engine (WebSocket broker)
+Documentation=https://iii.dev/docs
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/quickstart
+ExecStart=/usr/local/bin/iii --config /opt/quickstart/config.yaml
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=iii-engine
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/quickstart
+
+[Install]
+WantedBy=multi-user.target

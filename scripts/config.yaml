@@ -1,0 +1,11 @@
+# config.yaml — iii engine configuration
+# Deployed to /opt/quickstart/config.yaml on the engine VM.
+# The engine listens on all interfaces so workers in the private subnet can connect.
+
+engine:
+  host: "0.0.0.0"      # listen on all interfaces (private subnet only — no public IP on this VM)
+  port: 49134           # default iii WebSocket port
+  log_level: info
+
+# Workers register themselves over WebSocket; no static list needed.
+# The engine acts as a broker — it routes RPC calls between workers.

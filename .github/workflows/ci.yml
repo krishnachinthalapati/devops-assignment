@@ -1,0 +1,74 @@
+name: Validate IaC & Build Workers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  terraform-validate:
+    name: Terraform Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.5"
+
+      - name: Terraform Init
+        working-directory: infra
+        run: terraform init -backend=false
+
+      - name: Terraform Validate
+        working-directory: infra
+        run: terraform validate
+
+      - name: Terraform Format Check
+        working-directory: infra
+        run: terraform fmt -check -recursive
+
+  build-caller-worker:
+    name: Build TypeScript caller-worker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: workers/caller-worker/package-lock.json
+
+      - name: Install dependencies
+        working-directory: workers/caller-worker
+        run: npm ci
+
+      - name: Build
+        working-directory: workers/caller-worker
+        run: npm run build
+
+  lint-python:
+    name: Lint Python math-worker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install linters
+        run: pip install flake8 black
+
+      - name: Black format check
+        working-directory: workers/math-worker
+        run: black --check math_worker.py
+
+      - name: Flake8 lint
+        working-directory: workers/math-worker
+        run: flake8 math_worker.py --max-line-length=100

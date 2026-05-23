@@ -1,0 +1,24 @@
+[Unit]
+Description=iii Caller Worker (TypeScript)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/quickstart/workers/caller-worker
+ExecStart=/usr/bin/node dist/worker.js
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=iii-caller-worker
+Environment=III_ENGINE_URL=ws://ENGINE_PRIVATE_IP:49134
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/quickstart
+
+[Install]
+WantedBy=multi-user.target

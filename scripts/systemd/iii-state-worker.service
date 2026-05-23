@@ -1,0 +1,24 @@
+[Unit]
+Description=iii State Worker (KV store)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/quickstart
+ExecStart=/usr/local/bin/iii worker add iii-state
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=iii-state-worker
+Environment=III_ENGINE_URL=ws://ENGINE_PRIVATE_IP:49134
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/quickstart
+
+[Install]
+WantedBy=multi-user.target

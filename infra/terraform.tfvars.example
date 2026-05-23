@@ -1,0 +1,10 @@
+# Copy this file to terraform.tfvars and fill in your values
+# cp terraform.tfvars.example terraform.tfvars
+
+project_id       = "your-gcp-project-id"
+region           = "us-central1"
+zone             = "us-central1-a"
+prefix           = "iii-slm"
+ssh_user         = "ubuntu"
+ssh_pub_key_path = "~/.ssh/id_rsa.pub"
+machine_type     = "e2-micro"
